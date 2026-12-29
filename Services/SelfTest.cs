@@ -166,9 +166,14 @@ public static class SelfTest
             () => InFolder(dir =>
             {
                 var path = Path.Combine(dir, "sessions.json");
-                new SessionStore(path).SaveSettings(new AppSettings { WorkMinutes = 50, Volume = .25, PearlSounds = false });
+                new SessionStore(path).SaveSettings(new AppSettings { WorkMinutes = 50, Volume = .25, FocusSounds = true });
                 var read = new SessionStore(path).LoadSettings();
-                Check(read is { WorkMinutes: 50, Volume: .25, PearlSounds: false }, "settings lost");
+                Check(read is { WorkMinutes: 50, Volume: .25, FocusSounds: true }, "settings lost");
+                File.WriteAllText(Path.Combine(dir, "settings.json"), """{"PearlSounds":true,"WorkMinutes":50}""");
+                read = new SessionStore(path).LoadSettings();
+                Check(read is { WorkMinutes: 50, FocusSounds: false }, "focus sounds must start off after updating from 1.0.0");
+                Check(!SoundEngine.IsOn(Sound.Pearl) && !SoundEngine.IsOn(Sound.OneMinuteLeft), "a focus session isn't silent by default");
+                Check(SoundEngine.IsOn(Sound.Start) && SoundEngine.IsOn(Sound.SessionDone) && SoundEngine.IsOn(Sound.BreakOver), "start and finish should be heard");
                 File.WriteAllText(Path.Combine(dir, "settings.json"), """{"WorkMinutes":-4,"BreakMinutes":9999,"Volume":7}""");
                 read = new SessionStore(path).LoadSettings();
                 Check(read.WorkMinutes is >= 1 and <= 180 && read.BreakMinutes is >= 1 and <= 60 && read.Volume is >= 0 and <= 1, "out of range kept");
@@ -381,10 +386,10 @@ public static class SelfTest
         Verify("P9-cue-disabled", "with sounds off, playing never throws",
             () =>
             {
-                (SoundEngine.SessionSounds, SoundEngine.ClickSounds, SoundEngine.PearlSounds) = (false, false, false);
+                (SoundEngine.SessionSounds, SoundEngine.ClickSounds, SoundEngine.FocusSounds) = (false, false, false);
                 foreach (var sound in Enum.GetValues<Sound>()) SoundEngine.Play(sound);
                 SoundEngine.Clink(500);
-                (SoundEngine.SessionSounds, SoundEngine.ClickSounds, SoundEngine.PearlSounds) = (true, true, true);
+                (SoundEngine.SessionSounds, SoundEngine.ClickSounds, SoundEngine.FocusSounds) = (true, true, true);
             }, only);
 
         Verify("P10-session-cue-once", "one work completion fires SessionCompleted exactly once (the cue trigger)",

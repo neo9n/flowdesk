@@ -54,7 +54,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty] private string _customBreak = "";
     [ObservableProperty] private bool _sessionSounds;
     [ObservableProperty] private bool _clickSounds;
-    [ObservableProperty] private bool _pearlSounds;
+    [ObservableProperty] private bool _focusSounds;
     [ObservableProperty] private double _volume;
     [ObservableProperty] private bool _alwaysOnTop;
     [ObservableProperty] private bool _reduceMotion;
@@ -83,7 +83,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         GoalMinutes = _settings.GoalMinutes;
         SessionSounds = _settings.SessionSounds;
         ClickSounds = _settings.ClickSounds;
-        PearlSounds = _settings.PearlSounds;
+        FocusSounds = _settings.FocusSounds;
         Volume = _settings.Volume * 100;
         AlwaysOnTop = _settings.AlwaysOnTop;
         ReduceMotion = _settings.ReduceMotion;
@@ -112,7 +112,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private static readonly HashSet<string?> SettingNames =
     [
         nameof(WorkMinutes), nameof(BreakMinutes), nameof(GoalMinutes), nameof(SessionSounds), nameof(ClickSounds),
-        nameof(PearlSounds), nameof(Volume), nameof(AlwaysOnTop), nameof(ReduceMotion), nameof(UpdateChecks)
+        nameof(FocusSounds), nameof(Volume), nameof(AlwaysOnTop), nameof(ReduceMotion), nameof(UpdateChecks)
     ];
 
     /// <summary>Raised on the UI thread when the timer starts, stops or changes phase or length.</summary>
@@ -300,7 +300,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         SoundEngine.SessionSounds = SessionSounds;
         SoundEngine.ClickSounds = ClickSounds;
-        SoundEngine.PearlSounds = PearlSounds;
+        SoundEngine.FocusSounds = FocusSounds;
         SoundEngine.Volume = Volume / 100;
         RollingTime.ReduceMotion = ReduceMotion;
     }
@@ -313,7 +313,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _settings.GoalMinutes = GoalMinutes;
         _settings.SessionSounds = SessionSounds;
         _settings.ClickSounds = ClickSounds;
-        _settings.PearlSounds = PearlSounds;
+        _settings.FocusSounds = FocusSounds;
         _settings.Volume = Volume / 100;
         _settings.AlwaysOnTop = AlwaysOnTop;
         _settings.ReduceMotion = ReduceMotion;

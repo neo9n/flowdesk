@@ -130,6 +130,9 @@
                     <Button x:Name="MiniButton" Classes="icon" Tag="Open" ToolTip.Tip="Mini timer" AutomationProperties.Name="Mini timer">
                         <Path Classes="icon" Data="{StaticResource IconMini}" />
                     </Button>
+                    <Button x:Name="FullButton" Classes="icon" Tag="Open" ToolTip.Tip="Full screen (F11)" AutomationProperties.Name="Full screen">
+                        <Path x:Name="FullIcon" Classes="icon" Data="{StaticResource IconFull}" />
+                    </Button>
                 </StackPanel>
 
                 <Button Classes="chip" Canvas.Left="548" Canvas.Top="16" Margin="0" IsVisible="{Binding OfferUpdate}" ToolTip.Tip="{Binding UpdateText}"
@@ -226,13 +229,13 @@
                             <c:Segmented Options="60,120,180,240" Label="Daily goal" Value="{Binding GoalMinutes}" />
                         </StackPanel>
                         <ToggleButton Theme="{StaticResource Switch}" IsChecked="{Binding SessionSounds}" AutomationProperties.Name="Session sounds">
-                            <StackPanel><TextBlock Text="Session sounds" FontWeight="SemiBold" /><TextBlock Classes="soft" Text="Start, pause, last minute, finish" /></StackPanel>
+                            <StackPanel><TextBlock Text="Session sounds" FontWeight="SemiBold" /><TextBlock Classes="soft" Text="Start, pause and finish" /></StackPanel>
                         </ToggleButton>
                         <ToggleButton Theme="{StaticResource Switch}" IsChecked="{Binding ClickSounds}" AutomationProperties.Name="Click sounds">
                             <StackPanel><TextBlock Text="Click sounds" FontWeight="SemiBold" /><TextBlock Classes="soft" Text="Buttons, panels and presets" /></StackPanel>
                         </ToggleButton>
-                        <ToggleButton Theme="{StaticResource Switch}" IsChecked="{Binding PearlSounds}" AutomationProperties.Name="Pearl sounds">
-                            <StackPanel><TextBlock Text="Pearl sounds" FontWeight="SemiBold" /><TextBlock Classes="soft" Text="A glass note each minute" /></StackPanel>
+                        <ToggleButton Theme="{StaticResource Switch}" IsChecked="{Binding FocusSounds}" AutomationProperties.Name="Sounds while focusing">
+                            <StackPanel><TextBlock Text="Sounds while focusing" FontWeight="SemiBold" /><TextBlock Classes="soft" Text="Falling pearls and a last-minute cue" /></StackPanel>
                         </ToggleButton>
                         <StackPanel>
                             <TextBlock Classes="h3" Text="Volume" />

@@ -18,6 +18,9 @@ public partial class MainView : UserControl
     private readonly Dictionary<Control, DispatcherTimer> _hiding = new();
     private bool _usedPointer;
     private bool _usedKeys;
+    private readonly DispatcherTimer _idle = new() { Interval = TimeSpan.FromSeconds(3) };
+    private Point _pointer;
+    private WindowState _windowed;
 
     public MainView()
     {
@@ -30,12 +33,18 @@ public partial class MainView : UserControl
             // On the window itself, so the keys work even when nothing has focus.
             TopLevel.GetTopLevel(this)?.AddHandler(KeyDownEvent, OnAnyKey, RoutingStrategies.Tunnel);
             Root.Focus();
+            if (Window is { } window)
+            {
+                window.PropertyChanged += (_, e) => { if (e.Property == Avalonia.Controls.Window.WindowStateProperty) OnWindowState(); };
+            }
         };
         PointerEntered += (_, _) => { _usedKeys = false; ShowIcons(); };
         PointerExited += (_, _) => { _usedKeys = false; ShowIcons(); };
         PointerMoved += (_, e) =>
         {
             var at = e.GetPosition(this);
+            if (at != _pointer) Awake();
+            _pointer = at;
             Timepiece.Light(at.X / Bounds.Width * 2 - 1, at.Y / Bounds.Height * 2 - 1);
         };
         TaskBox.GotFocus += (_, _) => Model?.OfferRecentTasks();
@@ -45,7 +54,13 @@ public partial class MainView : UserControl
             // Fluent halves the placeholder's opacity inside its template, which makes it too pale to read here.
             if (e.NameScope.Find<Control>("PART_Placeholder") is { } placeholder) placeholder.Opacity = 1;
         };
-        MiniButton.Click += (_, _) => MiniRequested?.Invoke();
+        MiniButton.Click += (_, _) =>
+        {
+            if (IsFullScreen) ToggleFullScreen();
+            MiniRequested?.Invoke();
+        };
+        FullButton.Click += (_, _) => ToggleFullScreen();
+        _idle.Tick += (_, _) => { _idle.Stop(); ShowIcons(); };
         ExportButton.Click += async (_, _) => await ExportAsync();
         LengthPopup.AddHandler(LostFocusEvent, (_, _) => Model?.TidyCustomLengths(), RoutingStrategies.Bubble);
     }
@@ -101,9 +116,41 @@ public partial class MainView : UserControl
         timer.Start();
     }
 
-    // While you focus and the pointer is elsewhere, only the essentials stay on screen.
-    private void ShowIcons() => Icons.Classes.Set("away",
-        Model is { IsRunning: true, Panel: OpenPanel.None } && !IsPointerOver && !_usedKeys);
+    private Window? Window => TopLevel.GetTopLevel(this) as Window;
+    private bool IsFullScreen => Window?.WindowState == WindowState.FullScreen;
+
+    private void ToggleFullScreen()
+    {
+        if (Window is not { } window) return;
+        if (!IsFullScreen) _windowed = window.WindowState;
+        window.WindowState = IsFullScreen ? _windowed : WindowState.FullScreen;
+    }
+
+    private void OnWindowState()
+    {
+        var full = IsFullScreen;
+        FullIcon.Data = (Avalonia.Media.Geometry)this.FindResource(full ? "IconWindow" : "IconFull")!;
+        ToolTip.SetTip(FullButton, full ? "Exit full screen (Esc)" : "Full screen (F11)");
+        Avalonia.Automation.AutomationProperties.SetName(FullButton, full ? "Exit full screen" : "Full screen");
+        Awake();
+    }
+
+    // The pointer moved or a key was pressed; in full screen, start counting towards hiding again.
+    private void Awake()
+    {
+        _idle.Stop();
+        if (IsFullScreen) _idle.Start();
+        ShowIcons();
+    }
+
+    // While you focus and the pointer is elsewhere, or resting in full screen, only the essentials stay on screen.
+    private void ShowIcons()
+    {
+        var focusing = Model is { IsRunning: true, Panel: OpenPanel.None };
+        var resting = IsFullScreen && !_idle.IsEnabled;
+        Icons.Classes.Set("away", focusing && (resting || (!IsPointerOver && !_usedKeys)));
+        Root.Cursor = focusing && resting ? new Cursor(StandardCursorType.None) : null;
+    }
 
     private void OnAnyClick(object? sender, RoutedEventArgs e)
     {
@@ -130,11 +177,16 @@ public partial class MainView : UserControl
     {
         if (Model is not { } vm) return;
         if (e.Key == Key.Tab) (_usedPointer, _usedKeys) = (false, true);
-        ShowIcons();
+        Awake();
         var typing = e.Source is Visual at && IsInTextBox(at);
         switch (e.Key)
         {
+            case Key.F11:
+                ToggleFullScreen();
+                e.Handled = true;
+                break;
             case Key.Escape:
+                if (IsFullScreen && vm is { Panel: OpenPanel.None, IsLengthOpen: false, IsRecentOpen: false }) ToggleFullScreen();
                 if (vm.Panel != OpenPanel.None) SoundEngine.Play(Sound.Shut);
                 vm.Close();
                 Root.Focus();

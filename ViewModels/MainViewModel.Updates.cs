@@ -101,7 +101,7 @@ public sealed partial class MainViewModel
             }
         }
 
-        UpdateButton = $"Restart to install {_updater.NewVersion}";
+        UpdateButton = $"Install {_updater.NewVersion}";
         if (!Ready)
         {
             UpdateText = WaitText;

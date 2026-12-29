@@ -21,7 +21,7 @@ public static class SoundEngine
 
     public static bool SessionSounds = true;
     public static bool ClickSounds = true;
-    public static bool PearlSounds = true;
+    public static bool FocusSounds;
     public static double Volume = 0.6;
 
     private sealed class Voice
@@ -44,20 +44,21 @@ public static class SoundEngine
     /// <summary>Plays a sound if its switch is on. <paramref name="preview"/> ignores the switch.</summary>
     public static void Play(Sound sound, bool preview = false)
     {
-        var on = sound switch
-        {
-            Sound.Click or Sound.Open or Sound.Shut => ClickSounds,
-            Sound.Pearl => PearlSounds,
-            _ => SessionSounds
-        };
-        if (!on && !preview) return;
-        Add(Build(sound), 1);
+        if (IsOn(sound) || preview) Add(Build(sound), 1);
     }
+
+    /// <summary>Whether the switch for a sound is on.</summary>
+    public static bool IsOn(Sound sound) => sound switch
+    {
+        Sound.Click or Sound.Open or Sound.Shut => ClickSounds,
+        Sound.Pearl or Sound.OneMinuteLeft => FocusSounds, // the only ones that play by themselves mid-session
+        _ => SessionSounds
+    };
 
     /// <summary>A pearl touching glass or another pearl, louder the harder it lands.</summary>
     public static void Clink(double speed)
     {
-        if (!PearlSounds || speed < 150) return;
+        if (!FocusSounds || speed < 150) return;
         var now = Environment.TickCount64;
         if (now - _lastClink < 45) return;
         _lastClink = now;

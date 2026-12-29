@@ -22,8 +22,9 @@ Or download `FlowDeskApp-win-Setup.exe` from the [latest release](https://github
 - **Length:** click the big time. Presets or any length, up to 180 min focus and 60 min break.
 - **End session:** ends early and keeps the minutes you did (from one minute up).
 - **History:** five weeks as a calendar of pearls. Click a session name to rename it. Deleting can be undone for six seconds.
+- **Full screen:** the corner icon or F11. While you focus, the icons and pointer fade after three seconds. Esc leaves.
 - **Mini timer:** a small always-on-top window. Drag it anywhere, double-click it to go back.
-- **Settings:** daily goal, sounds, volume, always on top, reduce motion, CSV export.
+- **Settings:** daily goal, sounds (a focus session is silent by default, with sound only at the start and end), volume, always on top, reduce motion, CSV export.
 - Esc closes whatever is open.
 
 ## Your data

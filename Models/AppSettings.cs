@@ -9,7 +9,8 @@ public sealed class AppSettings
     public int GoalMinutes { get; set; } = 120;
     public bool SessionSounds { get; set; } = true;
     public bool ClickSounds { get; set; } = true;
-    public bool PearlSounds { get; set; } = true;
+    /// <summary>Sounds in the middle of a session: pearls each minute and the last-minute cue. Off by default, so focus stays silent. (1.0.0 stored this as PearlSounds, on.)</summary>
+    public bool FocusSounds { get; set; }
     public double Volume { get; set; } = 0.6;
     public bool AlwaysOnTop { get; set; }
     public bool ReduceMotion { get; set; }
