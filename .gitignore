@@ -1,0 +1,9 @@
+bin/
+obj/
+Releases/
+.vs/
+.idea/
+.windsurf/
+.impeccable/
+.100x/
+*.user

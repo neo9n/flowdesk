@@ -1,0 +1,57 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <FontFamily x:Key="Manrope">avares://FlowDesk/Assets/Fonts#Manrope</FontFamily>
+
+    <Color x:Key="InkColor">#12294A</Color>
+    <SolidColorBrush x:Key="Ink" Color="#12294A" />
+    <SolidColorBrush x:Key="Soft" Color="#3C5575" />
+    <SolidColorBrush x:Key="Panel" Color="#F8FBFF" />
+    <SolidColorBrush x:Key="Line" Color="#D2DFEF" />
+    <SolidColorBrush x:Key="Copper" Color="#D98B60" />
+    <SolidColorBrush x:Key="Wash" Color="#1C2A66B4" />
+    <SolidColorBrush x:Key="WashStrong" Color="#332A66B4" />
+    <SolidColorBrush x:Key="Faint" Color="#142A66B4" />
+
+    <RadialGradientBrush x:Key="FocusSky" Center="31%,40%" GradientOrigin="31%,40%" RadiusX="81%" RadiusY="116%">
+        <GradientStop Offset="0" Color="#FFFFFF" />
+        <GradientStop Offset="0.26" Color="#F8FBFF" />
+        <GradientStop Offset="0.58" Color="#E3EEFB" />
+        <GradientStop Offset="1" Color="#BFD8F4" />
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="BreakSky" Center="31%,40%" GradientOrigin="31%,40%" RadiusX="81%" RadiusY="116%">
+        <GradientStop Offset="0" Color="#FFFFFF" />
+        <GradientStop Offset="0.26" Color="#F8F8FF" />
+        <GradientStop Offset="0.58" Color="#E5E5FB" />
+        <GradientStop Offset="1" Color="#C6C8F2" />
+    </RadialGradientBrush>
+    <LinearGradientBrush x:Key="Deep" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#2C5CA6" />
+        <GradientStop Offset="1" Color="#1A3F7C" />
+    </LinearGradientBrush>
+
+    <StreamGeometry x:Key="IconHistory">M5,20V11M12,20V4M19,20V14</StreamGeometry>
+    <StreamGeometry x:Key="IconSettings">M4,7H13.4M18.6,7H20M4,17H5.4M10.6,17H20M13.4,7A2.6,2.6 0 1 0 18.6,7A2.6,2.6 0 1 0 13.4,7M5.4,17A2.6,2.6 0 1 0 10.6,17A2.6,2.6 0 1 0 5.4,17</StreamGeometry>
+    <StreamGeometry x:Key="IconMini">M5.5,5H18.5A2.5,2.5 0 0 1 21,7.5V16.5A2.5,2.5 0 0 1 18.5,19H5.5A2.5,2.5 0 0 1 3,16.5V7.5A2.5,2.5 0 0 1 5.5,5M12,12H18V16H12Z</StreamGeometry>
+    <StreamGeometry x:Key="IconClose">M6,6L18,18M18,6L6,18</StreamGeometry>
+    <StreamGeometry x:Key="IconDelete">M5,7H19M10,7V4.5H14V7M7,7L8,19.5H16L17,7</StreamGeometry>
+    <StreamGeometry x:Key="IconPlay">M8,5.5V18.5L18.5,12Z</StreamGeometry>
+    <StreamGeometry x:Key="IconPause">M9,6V18M15,6V18</StreamGeometry>
+    <StreamGeometry x:Key="IconExpand">M14,4H20V10M20,4L13,11M10,20H4V14M4,20L11,13</StreamGeometry>
+
+    <!-- Fluent's text box, stripped to the palette. -->
+    <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#8CFFFFFF" />
+    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#D9FFFFFF" />
+    <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlForeground" Color="#12294A" />
+    <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#12294A" />
+    <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#12294A" />
+    <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#12294A" />
+    <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#1D4688" />
+    <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#3C5575" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#3C5575" />
+    <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#3C5575" />
+</ResourceDictionary>

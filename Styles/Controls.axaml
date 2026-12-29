@@ -1,0 +1,156 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:FlowDesk.Controls">
+    <Styles.Resources>
+        <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="RenderTransform" Value="scale(1)" />
+            <Setter Property="FocusAdorner">
+                <FocusAdornerTemplate>
+                    <Border Margin="-3" CornerRadius="13" BorderThickness="2" BorderBrush="#1D4688" />
+                </FocusAdornerTemplate>
+            </Setter>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.35" Easing="0.34,1.5,0.6,1" />
+                    <BrushTransition Property="Background" Duration="0:0:0.2" />
+                    <BrushTransition Property="Foreground" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter x:Name="PART_ContentPresenter"
+                                      Background="{TemplateBinding Background}"
+                                      BorderBrush="{TemplateBinding BorderBrush}"
+                                      BorderThickness="{TemplateBinding BorderThickness}"
+                                      CornerRadius="{TemplateBinding CornerRadius}"
+                                      Padding="{TemplateBinding Padding}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover"><Setter Property="Background" Value="{StaticResource Wash}" /></Style>
+            <Style Selector="^:pressed"><Setter Property="RenderTransform" Value="scale(0.95)" /></Style>
+            <Style Selector="^:disabled"><Setter Property="Cursor" Value="Arrow" /></Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="{x:Type c:Segmented}" TargetType="c:Segmented">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{StaticResource Wash}" CornerRadius="12" Padding="3">
+                        <Panel x:Name="PART_Track">
+                            <Border x:Name="PART_Thumb" HorizontalAlignment="Left" CornerRadius="9" Background="{StaticResource Ink}">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.45" Easing="0.16,1,0.3,1" />
+                                        <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+                            <UniformGrid x:Name="PART_Buttons" Rows="1" />
+                        </Panel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+
+        <ControlTheme x:Key="Switch" TargetType="ToggleButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="FocusAdorner">
+                <FocusAdornerTemplate>
+                    <Border Margin="-5" CornerRadius="10" BorderThickness="2" BorderBrush="#1D4688" />
+                </FocusAdornerTemplate>
+            </Setter>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Background="Transparent">
+                        <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center" />
+                        <Border x:Name="Track" Grid.Column="1" Width="46" Height="28" CornerRadius="14" Padding="3" Background="#4712294A" VerticalAlignment="Center">
+                            <Border.Transitions>
+                                <Transitions><BrushTransition Property="Background" Duration="0:0:0.25" /></Transitions>
+                            </Border.Transitions>
+                            <Border x:Name="Knob" Width="22" Height="22" CornerRadius="11" Background="{StaticResource Panel}"
+                                    HorizontalAlignment="Left" RenderTransform="translateX(0px)">
+                                <Border.Transitions>
+                                    <Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.4" Easing="0.34,1.4,0.6,1" /></Transitions>
+                                </Border.Transitions>
+                            </Border>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:checked /template/ Border#Track"><Setter Property="Background" Value="{StaticResource Ink}" /></Style>
+            <Style Selector="^:checked /template/ Border#Knob"><Setter Property="RenderTransform" Value="translateX(18px)" /></Style>
+        </ControlTheme>
+    </Styles.Resources>
+
+    <Style Selector="Window">
+        <Setter Property="FontFamily" Value="{StaticResource Manrope}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{StaticResource Ink}" />
+    </Style>
+
+    <Style Selector="Path.icon">
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Stretch" Value="None" />
+        <Setter Property="Stroke" Value="{StaticResource Ink}" />
+        <Setter Property="StrokeThickness" Value="1.8" />
+        <Setter Property="StrokeLineCap" Value="Round" />
+        <Setter Property="StrokeJoin" Value="Round" />
+    </Style>
+
+    <Style Selector="Button.icon">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="Button.segment">
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.segment.on">
+        <Setter Property="Foreground" Value="{StaticResource Panel}" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.chip">
+        <Setter Property="Background" Value="{StaticResource Wash}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Margin" Value="0,0,6,6" />
+    </Style>
+    <Style Selector="Button.chip:pointerover"><Setter Property="Background" Value="{StaticResource WashStrong}" /></Style>
+
+    <Style Selector="TextBlock.soft">
+        <Setter Property="Foreground" Value="{StaticResource Soft}" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="TextBlock.h2">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="LetterSpacing" Value="-0.4" />
+    </Style>
+    <Style Selector="TextBlock.h3">
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="TextBox">
+        <Setter Property="SelectionBrush" Value="#1D4688" />
+        <Setter Property="SelectionForegroundBrush" Value="White" />
+        <Setter Property="CaretBrush" Value="#1D4688" />
+        <Setter Property="PlaceholderForeground" Value="{StaticResource Soft}" />
+        <Setter Property="CornerRadius" Value="10" />
+    </Style>
+</Styles>

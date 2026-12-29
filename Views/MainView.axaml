@@ -1,0 +1,369 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:FlowDesk.ViewModels"
+             xmlns:c="using:FlowDesk.Controls"
+             x:Class="FlowDesk.Views.MainView"
+             x:DataType="vm:MainViewModel">
+    <UserControl.Styles>
+        <Style Selector="Border.sky">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Transitions"><Transitions><DoubleTransition Property="Opacity" Duration="0:0:1.8" /></Transitions></Setter>
+        </Style>
+        <Style Selector="Border.sky.on"><Setter Property="Opacity" Value="1" /></Style>
+
+        <Style Selector="StackPanel.quiet">
+            <Setter Property="Transitions"><Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.6" /></Transitions></Setter>
+        </Style>
+        <Style Selector="StackPanel.quiet.away"><Setter Property="Opacity" Value="0" /></Style>
+
+        <Style Selector="Border.pop">
+            <Setter Property="Background" Value="{StaticResource Panel}" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="BoxShadow" Value="0 20 44 -14 #661F3B64" />
+            <Setter Property="IsVisible" Value="False" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="RenderTransformOrigin" Value="50%,0%" />
+            <Setter Property="RenderTransform" Value="translateY(-10px) scale(0.96)" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.4" Easing="0.16,1,0.3,1" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.pop.on">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="RenderTransform" Value="translateY(0px) scale(1)" />
+        </Style>
+
+        <Style Selector="Border.panel">
+            <Setter Property="Background" Value="{StaticResource Panel}" />
+            <Setter Property="IsVisible" Value="False" />
+            <Setter Property="BoxShadow" Value="-10 0 50 0 #331F3B64" />
+            <Setter Property="Transitions">
+                <Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.6" Easing="0.16,1,0.3,1" /></Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#SettingsPanel"><Setter Property="RenderTransform" Value="translateX(380px)" /></Style>
+        <Style Selector="Border#HistoryPanel"><Setter Property="RenderTransform" Value="translateX(2600px)" /></Style>
+        <Style Selector="Border#SettingsPanel.on"><Setter Property="RenderTransform" Value="translateX(0px)" /></Style>
+        <Style Selector="Border#HistoryPanel.on"><Setter Property="RenderTransform" Value="translateX(0px)" /></Style>
+
+        <Style Selector="Button.go">
+            <Setter Property="Height" Value="54" />
+            <Setter Property="MinWidth" Value="136" />
+            <Setter Property="Padding" Value="30,0" />
+            <Setter Property="CornerRadius" Value="27" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{StaticResource Deep}" />
+        </Style>
+        <Style Selector="Button.go:pointerover"><Setter Property="RenderTransform" Value="translateY(-2px)" /></Style>
+        <Style Selector="Button.go:pressed"><Setter Property="RenderTransform" Value="scale(0.95)" /></Style>
+
+        <Style Selector="Button.time">
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="CornerRadius" Value="20" />
+        </Style>
+        <Style Selector="Button.time:pointerover"><Setter Property="Background" Value="Transparent" /></Style>
+        <Style Selector="Button.time.ready:pointerover"><Setter Property="RenderTransform" Value="scale(1.03)" /></Style>
+
+        <Style Selector="Button.day">
+            <Setter Property="Background" Value="{StaticResource Faint}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="3,6,3,4" />
+            <Setter Property="Margin" Value="2.5" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.day:pointerover">
+            <Setter Property="Background" Value="{StaticResource WashStrong}" />
+            <Setter Property="RenderTransform" Value="translateY(-2px)" />
+        </Style>
+        <Style Selector="Button.day.met"><Setter Property="BorderBrush" Value="{StaticResource Copper}" /></Style>
+        <Style Selector="Button.day.on">
+            <Setter Property="Background" Value="{StaticResource Ink}" />
+            <Setter Property="Foreground" Value="{StaticResource Panel}" />
+        </Style>
+        <Style Selector="Button.day:disabled"><Setter Property="Opacity" Value="0.4" /></Style>
+
+        <Style Selector="Border.number">
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Height" Value="42" />
+        </Style>
+        <Style Selector="Border.number TextBox">
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Padding" Value="8,0,0,0" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid x:Name="Root" ClipToBounds="True" Focusable="True" FocusAdorner="{x:Null}" Background="Transparent">
+        <Border Background="{StaticResource FocusSky}" />
+        <Border Classes="sky" Classes.on="{Binding IsBreak}" Background="{StaticResource BreakSky}" />
+
+        <Viewbox x:Name="Stage">
+            <Viewbox.Transitions>
+                <Transitions><ThicknessTransition Property="Margin" Duration="0:0:0.6" Easing="0.16,1,0.3,1" /></Transitions>
+            </Viewbox.Transitions>
+            <Canvas Width="860" Height="600">
+                <c:PearlTimepiece x:Name="Timepiece" AutomationProperties.Name="{Binding SpentText, StringFormat='Time spent {0}'}" />
+
+                <StackPanel x:Name="Icons" Classes="quiet" Orientation="Horizontal" Spacing="4" Canvas.Right="18" Canvas.Top="14">
+                    <Button Classes="icon" Tag="Open" Command="{Binding ShowHistoryCommand}" ToolTip.Tip="History" AutomationProperties.Name="History">
+                        <Path Classes="icon" Data="{StaticResource IconHistory}" />
+                    </Button>
+                    <Button Classes="icon" Tag="Open" Command="{Binding ShowSettingsCommand}" ToolTip.Tip="Settings" AutomationProperties.Name="Settings">
+                        <Path Classes="icon" Data="{StaticResource IconSettings}" />
+                    </Button>
+                    <Button x:Name="MiniButton" Classes="icon" Tag="Open" ToolTip.Tip="Mini timer" AutomationProperties.Name="Mini timer">
+                        <Path Classes="icon" Data="{StaticResource IconMini}" />
+                    </Button>
+                </StackPanel>
+
+                <Button Classes="chip" Canvas.Left="548" Canvas.Top="16" Margin="0" IsVisible="{Binding OfferUpdate}" ToolTip.Tip="{Binding UpdateText}"
+                        Content="{Binding UpdateButton}" Command="{Binding UpdateCommand}" />
+
+                <TextBox x:Name="TaskBox" Canvas.Left="536" Canvas.Top="58" Width="300" FontSize="19" FontWeight="SemiBold" Padding="11,8"
+                         MaxLength="60" Text="{Binding TaskName}" PlaceholderText="What are you focusing on?" IsEnabled="{Binding IsReady}"
+                         AutomationProperties.Name="Task" />
+
+                <StackPanel Canvas.Left="548" Canvas.Top="116" Orientation="Horizontal" Spacing="8">
+                    <c:PearlDot Width="16" Height="16" Kind="{Binding LeftKind}" />
+                    <TextBlock Text="Left" FontSize="15" FontWeight="SemiBold" />
+                </StackPanel>
+                <Button x:Name="TimeButton" Classes="time" Classes.ready="{Binding IsReady}" Tag="Open" Canvas.Left="536" Canvas.Top="137"
+                        Command="{Binding ToggleLengthCommand}" ToolTip.Tip="Change the length" ToolTip.ServiceEnabled="{Binding IsReady}"
+                        AutomationProperties.Name="{Binding TimeText, StringFormat='Time left {0}. Change the length.'}">
+                    <c:RollingTime Text="{Binding TimeText}" Size="{Binding TimeSize}" Ink="{StaticResource InkColor}" />
+                </Button>
+
+                <StackPanel Canvas.Left="548" Canvas.Top="322" Orientation="Horizontal" Spacing="8">
+                    <c:PearlDot Width="16" Height="16" Kind="Silver" />
+                    <TextBlock Text="Spent" FontSize="15" FontWeight="SemiBold" />
+                </StackPanel>
+                <TextBlock Canvas.Left="547" Canvas.Top="344" Text="{Binding SpentText}" FontSize="46" FontWeight="Light" FontFeatures="+tnum" />
+
+                <TextBlock Canvas.Left="548" Canvas.Top="414" Width="290" Text="{Binding StatusText}" FontSize="15" Foreground="{StaticResource Soft}" TextTrimming="CharacterEllipsis" />
+                <StackPanel Canvas.Left="548" Canvas.Top="446" Orientation="Horizontal" Spacing="8">
+                    <Border CornerRadius="27" BoxShadow="0 14 26 -12 #B01D4688">
+                        <Button x:Name="GoButton" Classes="go" Tag="None" Command="{Binding ToggleCommand}" Content="{Binding PrimaryText}" />
+                    </Border>
+                    <Button Tag="None" Height="44" CornerRadius="22" Padding="16,0" VerticalAlignment="Center"
+                            Command="{Binding EndCommand}" Content="{Binding SecondaryText}" IsVisible="{Binding !IsReady}" />
+                </StackPanel>
+
+                <Grid Canvas.Left="548" Canvas.Top="542" Width="288" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="8">
+                    <TextBlock Text="{Binding TodayText}" />
+                    <TextBlock Grid.Column="1" Text="{Binding GoalText}" />
+                    <c:TodayTrack Grid.Row="1" Grid.ColumnSpan="2" Height="8" Sessions="{Binding TodaySessions}" Live="{Binding LiveMinutes}" Goal="{Binding GoalMinutes}" />
+                </Grid>
+
+                <Border x:Name="RecentPopup" Classes="pop" Canvas.Left="536" Canvas.Top="106" Width="300" Padding="8">
+                    <ItemsControl ItemsSource="{Binding RecentTasks}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10"
+                                        Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).PickTaskCommand}" CommandParameter="{Binding}">
+                                    <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" />
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+
+                <Border x:Name="LengthPopup" Classes="pop" Canvas.Left="406" Canvas.Top="250" Width="430" Padding="18">
+                    <Grid ColumnDefinitions="52,*,90" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                        <TextBlock Text="Focus" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <c:Segmented Grid.Column="1" Options="15,25,50" Label="Focus" Value="{Binding WorkMinutes}" />
+                        <Border Grid.Column="2" Classes="number">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Text="{Binding CustomWork}" MaxLength="3" AutomationProperties.Name="Custom focus minutes" />
+                                <TextBlock Classes="soft" Text="min" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Row="1" Text="Break" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <c:Segmented Grid.Row="1" Grid.Column="1" Options="5,10,15" Label="Break" Value="{Binding BreakMinutes}" />
+                        <Border Grid.Row="1" Grid.Column="2" Classes="number">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Text="{Binding CustomBreak}" MaxLength="2" AutomationProperties.Name="Custom break minutes" />
+                                <TextBlock Classes="soft" Text="min" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Canvas>
+        </Viewbox>
+
+        <Border VerticalAlignment="Top" HorizontalAlignment="Center" Margin="16" Padding="16,10" CornerRadius="12" MaxWidth="560"
+                Background="{StaticResource Ink}" IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <TextBlock Text="{Binding Problem}" Foreground="{StaticResource Panel}" TextWrapping="Wrap" />
+        </Border>
+
+        <Border x:Name="SettingsPanel" Classes="panel" Width="340" HorizontalAlignment="Right">
+            <Grid RowDefinitions="Auto,*">
+                <Grid ColumnDefinitions="*,Auto" Margin="24,16,16,8">
+                    <TextBlock Classes="h2" Text="Settings" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Classes="icon" Tag="Shut" Command="{Binding CloseCommand}" AutomationProperties.Name="Close settings">
+                        <Path Classes="icon" Data="{StaticResource IconClose}" />
+                    </Button>
+                </Grid>
+                <ScrollViewer Grid.Row="1">
+                    <StackPanel Margin="24,4,24,24" Spacing="18">
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="h3" Text="Daily goal, minutes" />
+                            <c:Segmented Options="60,120,180,240" Label="Daily goal" Value="{Binding GoalMinutes}" />
+                        </StackPanel>
+                        <ToggleButton Theme="{StaticResource Switch}" IsChecked="{Binding SessionSounds}" AutomationProperties.Name="Session sounds">
+                            <StackPanel><TextBlock Text="Session sounds" FontWeight="SemiBold" /><TextBlock Classes="soft" Text="Start, pause, last minute, finish" /></StackPanel>
+                        </ToggleButton>
+                        <ToggleButton Theme="{StaticResource Switch}" IsChecked="{Binding ClickSounds}" AutomationProperties.Name="Click sounds">
+                            <StackPanel><TextBlock Text="Click sounds" FontWeight="SemiBold" /><TextBlock Classes="soft" Text="Buttons, panels and presets" /></StackPanel>
+                        </ToggleButton>
+                        <ToggleButton Theme="{StaticResource Switch}" IsChecked="{Binding PearlSounds}" AutomationProperties.Name="Pearl sounds">
+                            <StackPanel><TextBlock Text="Pearl sounds" FontWeight="SemiBold" /><TextBlock Classes="soft" Text="A glass note each minute" /></StackPanel>
+                        </ToggleButton>
+                        <StackPanel>
+                            <TextBlock Classes="h3" Text="Volume" />
+                            <Slider Minimum="0" Maximum="100" Value="{Binding Volume}" AutomationProperties.Name="Volume" />
+                        </StackPanel>
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="h3" Text="Hear them" />
+                            <WrapPanel>
+                                <Button Classes="chip" Tag="None" Content="Pearl" Command="{Binding PreviewCommand}" CommandParameter="Pearl" />
+                                <Button Classes="chip" Tag="None" Content="Start" Command="{Binding PreviewCommand}" CommandParameter="Start" />
+                                <Button Classes="chip" Tag="None" Content="Pause" Command="{Binding PreviewCommand}" CommandParameter="Pause" />
+                                <Button Classes="chip" Tag="None" Content="One minute left" Command="{Binding PreviewCommand}" CommandParameter="OneMinuteLeft" />
+                                <Button Classes="chip" Tag="None" Content="Session finished" Command="{Binding PreviewCommand}" CommandParameter="SessionDone" />
+                                <Button Classes="chip" Tag="None" Content="Break over" Command="{Binding PreviewCommand}" CommandParameter="BreakOver" />
+                            </WrapPanel>
+                        </StackPanel>
+                        <ToggleButton Theme="{StaticResource Switch}" IsChecked="{Binding AlwaysOnTop}" AutomationProperties.Name="Always on top">
+                            <StackPanel><TextBlock Text="Always on top" FontWeight="SemiBold" /><TextBlock Classes="soft" Text="Keep this window above others" /></StackPanel>
+                        </ToggleButton>
+                        <ToggleButton Theme="{StaticResource Switch}" IsChecked="{Binding ReduceMotion}" AutomationProperties.Name="Reduce motion">
+                            <StackPanel><TextBlock Text="Reduce motion" FontWeight="SemiBold" /><TextBlock Classes="soft" Text="Calmer digits and no turning over" /></StackPanel>
+                        </ToggleButton>
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="h3" Text="Your data" />
+                            <TextBlock Classes="soft" TextWrapping="Wrap" Text="{Binding DataFolder, StringFormat='Saved only on this computer, in {0}'}" />
+                            <Button x:Name="ExportButton" Classes="chip" Content="Export to CSV" />
+                        </StackPanel>
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="h3" Text="{Binding VersionText}" />
+                            <TextBlock Classes="soft" TextWrapping="Wrap" Text="{Binding UpdateText}" IsVisible="{Binding UpdateText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            <Button Classes="chip" Content="{Binding UpdateButton}" Command="{Binding UpdateCommand}" />
+                        </StackPanel>
+                        <ToggleButton Theme="{StaticResource Switch}" IsChecked="{Binding UpdateChecks}" AutomationProperties.Name="Check when FlowDesk opens">
+                            <StackPanel><TextBlock Text="Check when FlowDesk opens" FontWeight="SemiBold" /><TextBlock Classes="soft" Text="Looks for a new version on GitHub" /></StackPanel>
+                        </ToggleButton>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <Border x:Name="HistoryPanel" Classes="panel" Padding="28,14,28,20">
+            <Grid RowDefinitions="Auto,*" ColumnDefinitions="1.6*,*" ColumnSpacing="36">
+                <TextBlock Classes="h2" Text="History" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Classes="icon" Tag="Shut" HorizontalAlignment="Right" Command="{Binding CloseCommand}" AutomationProperties.Name="Close history">
+                    <Path Classes="icon" Data="{StaticResource IconClose}" />
+                </Button>
+
+                <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*,Auto">
+                    <TextBlock Text="{Binding SummaryText}" Foreground="{StaticResource Soft}" Margin="0,8,0,12" />
+                    <UniformGrid Grid.Row="1" Rows="1" Margin="0,0,0,2">
+                        <TextBlock Classes="soft" HorizontalAlignment="Center" Text="Mon" /><TextBlock Classes="soft" HorizontalAlignment="Center" Text="Tue" />
+                        <TextBlock Classes="soft" HorizontalAlignment="Center" Text="Wed" /><TextBlock Classes="soft" HorizontalAlignment="Center" Text="Thu" />
+                        <TextBlock Classes="soft" HorizontalAlignment="Center" Text="Fri" /><TextBlock Classes="soft" HorizontalAlignment="Center" Text="Sat" />
+                        <TextBlock Classes="soft" HorizontalAlignment="Center" Text="Sun" />
+                    </UniformGrid>
+                    <ItemsControl Grid.Row="2" ItemsSource="{Binding Days}" Margin="-2.5,0">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="7" Rows="5" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DayCell">
+                                <Button Classes="day" Classes.met="{Binding GoalMet}" Classes.on="{Binding IsSelected}" IsEnabled="{Binding IsPast}"
+                                        Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SelectDayCommand}" CommandParameter="{Binding}"
+                                        AutomationProperties.Name="{Binding Description}">
+                                    <Grid RowDefinitions="Auto,*">
+                                        <TextBlock Text="{Binding Label}" HorizontalAlignment="Center" />
+                                        <c:DayPearls Grid.Row="1" Minutes="{Binding Minutes}" Order="{Binding Order}" MaxWidth="72" />
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="7" Margin="0,10,0,0">
+                        <c:PearlDot Width="10" Height="10" /><TextBlock Classes="soft" Text="Short session" />
+                        <c:PearlDot Width="18" Height="18" Margin="10,0,0,0" /><TextBlock Classes="soft" Text="Long session" VerticalAlignment="Center" />
+                        <Border Width="14" Height="14" CornerRadius="5" BorderThickness="1.5" BorderBrush="{StaticResource Copper}" Margin="10,0,0,0" />
+                        <TextBlock Classes="soft" Text="Goal reached" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="Auto,*,Auto,Auto,Auto">
+                    <Grid ColumnDefinitions="*,Auto" MinHeight="38">
+                        <TextBlock Classes="h3" Text="{Binding DayTitle}" VerticalAlignment="Center" />
+                        <Button x:Name="ClearButton" Grid.Column="1" Foreground="{StaticResource Soft}" Content="{Binding ClearText}" Command="{Binding ClearTodayCommand}" IsVisible="{Binding CanClearToday}" />
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" Margin="0,4,0,12">
+                        <StackPanel>
+                            <TextBlock Text="{Binding EmptyText}" Foreground="{StaticResource Soft}" TextWrapping="Wrap" IsVisible="{Binding EmptyText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            <ItemsControl ItemsSource="{Binding DaySessions}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:SessionRow">
+                                        <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="0,6">
+                                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                                                <StackPanel>
+                                                    <TextBox Classes="name" Text="{Binding Name, UpdateSourceTrigger=LostFocus}" MaxLength="60" FontWeight="SemiBold"
+                                                             Margin="-7,0,0,0" Padding="6,3" MinHeight="0" BorderThickness="1" ToolTip.Tip="Click to rename" AutomationProperties.Name="Task name" />
+                                                    <TextBlock Classes="soft" Text="{Binding Detail}" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="{Binding MinutesText}" VerticalAlignment="Center" />
+                                                <Button Grid.Column="2" Classes="icon" Width="36" Height="36" ToolTip.Tip="Delete" AutomationProperties.Name="Delete session"
+                                                        Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).DeleteCommand}" CommandParameter="{Binding}">
+                                                    <Path Classes="icon" Data="{StaticResource IconDelete}" Stroke="{StaticResource Soft}" />
+                                                </Button>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Border Grid.Row="2" Background="{StaticResource Ink}" CornerRadius="12" Padding="14,2,4,2" Margin="0,0,0,14" IsVisible="{Binding CanUndo}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Session deleted" FontWeight="SemiBold" Foreground="{StaticResource Panel}" VerticalAlignment="Center" />
+                            <Button Grid.Column="1" Command="{Binding UndoCommand}" AutomationProperties.Name="Undo delete">
+                                <TextBlock Text="Undo" TextDecorations="Underline" Foreground="{StaticResource Panel}" />
+                            </Button>
+                        </Grid>
+                    </Border>
+                    <TextBlock Grid.Row="3" Classes="h3" Text="Time by task, last 5 weeks" Margin="0,0,0,8" />
+                    <ItemsControl Grid.Row="4" ItemsSource="{Binding TaskTotals}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TaskTotal">
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="3" Margin="0,0,0,8">
+                                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="1" Classes="soft" Text="{Binding Time}" />
+                                    <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" Minimum="0" Maximum="1" Value="{Binding Share}" MinHeight="5" Height="5"
+                                                 CornerRadius="3" Foreground="{StaticResource Copper}" Background="Transparent" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

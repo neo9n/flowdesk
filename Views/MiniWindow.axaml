@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FlowDesk.ViewModels"
+        x:Class="FlowDesk.Views.MiniWindow"
+        x:DataType="vm:MainViewModel"
+        Title="FlowDesk mini timer" Icon="/Assets/flowdesk.ico" Width="318" Height="120" CanResize="False" Topmost="True"
+        WindowDecorations="None" TransparencyLevelHint="Transparent" Background="Transparent">
+    <Border x:Name="Card" Margin="14,10,14,22" CornerRadius="20" ClipToBounds="True" Background="{StaticResource FocusSky}" BoxShadow="0 8 18 -4 #591F3B64" Cursor="SizeAll">
+        <Panel>
+            <Border Background="{StaticResource BreakSky}" IsVisible="{Binding IsBreak}" />
+            <Grid ColumnDefinitions="*,Auto,Auto" Margin="20,0,10,12" ColumnSpacing="2">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding TimeText}" FontSize="28" FontWeight="SemiBold" FontFeatures="+tnum" LetterSpacing="-0.5" />
+                    <TextBlock Text="{Binding MiniText}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="icon" Command="{Binding ToggleCommand}" AutomationProperties.Name="{Binding PrimaryText}">
+                    <Panel>
+                        <Path Classes="icon" Data="{StaticResource IconPause}" IsVisible="{Binding IsRunning}" />
+                        <Path Classes="icon" Data="{StaticResource IconPlay}" IsVisible="{Binding !IsRunning}" />
+                    </Panel>
+                </Button>
+                <Button x:Name="ExpandButton" Grid.Column="2" Classes="icon" ToolTip.Tip="Full window" AutomationProperties.Name="Full window">
+                    <Path Classes="icon" Data="{StaticResource IconExpand}" />
+                </Button>
+            </Grid>
+            <ProgressBar VerticalAlignment="Bottom" Minimum="0" Maximum="1" Value="{Binding Progress}" MinHeight="10" Height="10" CornerRadius="0"
+                         Foreground="#B4C8E2" Background="{StaticResource Copper}" AutomationProperties.Name="Time spent" />
+        </Panel>
+    </Border>
+</Window>
